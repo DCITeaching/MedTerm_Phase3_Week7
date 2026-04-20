@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DCITH — W7 Cardiovascular | Phase 3 Rotation B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #1a7a6e;
+    --teal-dark: #0f4f46;
+    --teal-lite: #e6f4f1;
+    --teal-glow: rgba(26, 122, 110, 0.15);
+    --navy: #1b3a6b;
+    --orange: #c05621;
+    --red: #991b1b;
+    --amber: #ca8a04;
+    --green: #166534;
+    --gold: #c49a2a;
+    --ink: #0f172a;
+    --paper: #fafaf7;
+    --line: #e2e8f0;
+    --gray: #64748b;
+    --gray-lite: #f1f5f9;
+    --yellow-bg: #fefce8;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 16px;
+  }
+
+  /* ─── TOP BAR ─── */
+  .topbar {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--teal-dark) 100%);
+    color: white;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 500;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-md);
+  }
+  .topbar .logo { font-weight: 700; }
+  .topbar .phase { opacity: 0.85; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--teal-lite);
+    padding: 60px 24px 80px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, var(--teal-glow) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--teal-dark);
+    font-weight: 600;
+  }
+  .hero p {
+    font-size: 20px;
+    max-width: 700px;
+    color: var(--gray);
+    margin-bottom: 36px;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+  }
+  .stat {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+  }
+  .stat .val {
+    font-family: 'Fraunces', serif;
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat .lbl {
+    font-size: 13px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+
+  /* ─── NAV TABS ─── */
+  .nav-tabs {
+    background: white;
+    border-bottom: 1px solid var(--line);
+    padding: 0 24px;
+    position: sticky;
+    top: 48px;
+    z-index: 90;
+    overflow-x: auto;
+    box-shadow: 0 1px 0 var(--line);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    min-width: max-content;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 18px 24px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--ink); background: var(--paper); }
+  .tab-btn.active { color: var(--teal-dark); border-bottom-color: var(--teal); }
+  .tab-btn .emoji { margin-right: 6px; }
+
+  /* ─── MAIN ─── */
+  main { max-width: 1200px; margin: 0 auto; padding: 48px 24px 100px; }
+  .panel { display: none; animation: fadeIn 0.3s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-head {
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-head .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--teal);
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-head h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .section-head .sub {
+    font-size: 16px;
+    color: var(--gray);
+    max-width: 700px;
+  }
+
+  /* ─── OVERVIEW ─── */
+  .patient-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--teal);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow-md);
+  }
+  .patient-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    color: var(--teal-dark);
+    margin-bottom: 16px;
+  }
+  .patient-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px 24px;
+    margin-top: 20px;
+  }
+  .pg-item .pg-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .pg-item .pg-val { font-size: 15px; font-weight: 500; color: var(--ink); }
+  .vitals-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--line);
+  }
+  .vital-chip {
+    background: var(--gray-lite);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .vital-chip.bad { background: #fee2e2; color: var(--red); }
+  .vital-chip.warn { background: #fef3c7; color: var(--amber); }
+  .vital-chip.ok { background: #d1fae5; color: var(--green); }
+
+  .quote-box {
+    background: var(--teal-lite);
+    border-left: 4px solid var(--teal);
+    padding: 20px 24px;
+    border-radius: 8px;
+    margin: 24px 0;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--teal-dark);
+    line-height: 1.5;
+  }
+
+  .week-goals {
+    background: var(--yellow-bg);
+    border: 2px solid var(--amber);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 40px;
+  }
+  .week-goals h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 14px;
+  }
+  .week-goals ul { list-style: none; padding: 0; }
+  .week-goals li {
+    padding: 8px 0 8px 30px;
+    position: relative;
+    font-size: 15px;
+  }
+  .week-goals li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--amber);
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  /* ─── CONTENT TABLES ─── */
+  .content-section { margin-bottom: 48px; }
+  .content-section h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    color: var(--teal-dark);
+    margin-bottom: 8px;
+  }
+  .content-section .intro {
+    font-size: 15px;
+    color: var(--gray);
+    margin-bottom: 20px;
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--line);
+  }
+  .data-table th {
+    background: var(--teal);
+    color: white;
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .data-table td {
+    padding: 14px 18px;
+    font-size: 15px;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .data-table tr:nth-child(even) td { background: var(--gray-lite); }
+  .data-table .term-cell { font-weight: 700; color: var(--teal-dark); }
+  .stage-normal { color: var(--green); font-weight: 700; }
+  .stage-elevated { color: var(--amber); font-weight: 700; }
+  .stage-s1 { color: var(--orange); font-weight: 700; }
+  .stage-s2 { color: var(--red); font-weight: 700; }
+  .stage-crisis { color: #7f1d1d; font-weight: 800; background: #fee2e2; padding: 2px 8px; border-radius: 4px; }
+
+  /* ─── TERMS GRID ─── */
+  .terms-group { margin-bottom: 40px; }
+  .terms-group h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--teal);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--teal);
+  }
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .term-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--teal);
+    border-radius: 10px;
+    padding: 18px 20px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .term-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .term-card .t-name {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--teal-dark);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .term-card .t-root {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--orange);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+  .term-card .t-def {
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .term-card .t-clinical {
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    color: var(--navy);
+    font-style: italic;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+
+  /* ─── GAMES SECTION ─── */
+  .games-intro {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 36px 40px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .games-intro::before {
+    content: '⚡';
+    position: absolute;
+    top: -20px;
+    right: 20px;
+    font-size: 200px;
+    opacity: 0.1;
+  }
+  .games-intro h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .games-intro p { font-size: 17px; opacity: 0.95; max-width: 650px; }
+
+  .game-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .game-tile {
+    background: white;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    font-family: inherit;
+  }
+  .game-tile:hover {
+    border-color: var(--teal);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+  .game-tile.active {
+    border-color: var(--teal);
+    background: var(--teal-lite);
+  }
+  .game-tile .g-emoji { font-size: 40px; line-height: 1; margin-bottom: 12px; }
+  .game-tile h5 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .game-tile .g-desc { font-size: 13px; color: var(--gray); line-height: 1.4; }
+  .game-tile .g-tags { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .g-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    background: var(--teal-lite);
+    color: var(--teal-dark);
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  /* ─── GAME STAGE ─── */
+  .game-stage {
+    background: white;
+    border: 2px solid var(--teal);
+    border-radius: 16px;
+    padding: 32px;
+    min-height: 500px;
+    box-shadow: var(--shadow-lg);
+  }
+  .game-stage.hidden { display: none; }
+
+  /* Trash Ball */
+  .tb-wrapper { display: flex; flex-direction: column; gap: 20px; }
+  .tb-scoreboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    background: var(--navy);
+    color: white;
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .tb-team { text-align: center; padding: 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+  .tb-team.t1 { background: rgba(26, 122, 110, 0.3); border: 2px solid var(--teal); }
+  .tb-team.t2 { background: rgba(192, 86, 33, 0.3); border: 2px solid var(--orange); }
+  .tb-team.t3 { background: rgba(196, 154, 42, 0.3); border: 2px solid var(--gold); }
+  .tb-team .tb-name { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .tb-team .tb-score { font-family: 'JetBrains Mono', monospace; font-size: 42px; font-weight: 700; }
+  .tb-question {
+    background: var(--teal-lite);
+    border-left: 6px solid var(--teal);
+    padding: 24px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 500;
+    min-height: 100px;
+  }
+  .tb-answer {
+    background: var(--yellow-bg);
+    border: 2px dashed var(--amber);
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 17px;
+    color: var(--navy);
+    font-weight: 600;
+    display: none;
+  }
+  .tb-answer.show { display: block; }
+  .tb-controls { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-teal { background: var(--teal); color: white; }
+  .btn-teal:hover { background: var(--teal-dark); }
+  .btn-orange { background: var(--orange); color: white; }
+  .btn-navy { background: var(--navy); color: white; }
+  .btn-ghost { background: white; color: var(--ink); border: 2px solid var(--line); }
+  .btn-small { padding: 8px 14px; font-size: 13px; }
+
+  /* Pulse Check Showdown */
+  .pcs-wrapper { display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center; }
+  .pcs-prompt {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--teal-dark);
+    padding: 40px;
+    background: var(--teal-lite);
+    border-radius: 16px;
+    width: 100%;
+    line-height: 1.2;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .pcs-vitals {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    color: var(--teal-dark);
+    margin-top: 12px;
+  }
+  .pcs-hr-big {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 120px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--teal-dark);
+    letter-spacing: -0.02em;
+  }
+  .pcs-hr-lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .pcs-reveal-box {
+    width: 100%;
+    padding: 20px 28px;
+    background: var(--gray-lite);
+    border: 2px dashed var(--line);
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  .pcs-reveal-box.revealed {
+    background: var(--yellow-bg);
+    border-color: var(--amber);
+    border-style: solid;
+  }
+  .pcs-reveal-box.revealed.brady { background: #dbeafe; border-color: var(--navy); }
+  .pcs-reveal-box.revealed.tachy { background: #fed7aa; border-color: var(--orange); }
+  .pcs-reveal-box.revealed.normal { background: #d1fae5; border-color: var(--green); }
+  .pcs-reveal-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .pcs-reveal-answer {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--gray);
+    letter-spacing: 0.05em;
+  }
+  .pcs-reveal-box.revealed.brady .pcs-reveal-answer { color: var(--navy); }
+  .pcs-reveal-box.revealed.tachy .pcs-reveal-answer { color: var(--orange); }
+  .pcs-reveal-box.revealed.normal .pcs-reveal-answer { color: var(--green); }
+  .pcs-score-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+  }
+  .pcs-counter {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .pcs-counter #pcs-counter-num {
+    font-size: 28px;
+    color: var(--teal-dark);
+    font-weight: 800;
+  }
+  .pcs-counter-lbl { font-size: 11px; }
+  .pcs-instruction {
+    font-size: 16px;
+    color: var(--gray);
+    max-width: 500px;
+  }
+
+  /* Vocab Relay */
+  .relay-wrapper { display: flex; flex-direction: column; gap: 24px; }
+  .relay-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .relay-col {
+    background: var(--gray-lite);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .relay-col h5 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    color: var(--navy);
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .relay-item {
+    background: white;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    cursor: grab;
+    border: 1px solid var(--line);
+    transition: all 0.15s;
+  }
+  .relay-item:hover { border-color: var(--teal); box-shadow: var(--shadow-sm); }
+  .relay-item.matched { background: #d1fae5; color: var(--green); font-weight: 600; border-color: var(--green); cursor: default; }
+
+  /* Code Cart Sort */
+  .ccs-wrapper { display: flex; flex-direction: column; gap: 20px; }
+  .ccs-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .ccs-timer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--orange);
+  }
+  .ccs-timer.done { color: var(--gray); }
+  .ccs-score-live {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    background: var(--teal-lite);
+    padding: 10px 18px;
+    border-radius: 8px;
+  }
+  .ccs-pool-wrapper {
+    background: white;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 140px;
+  }
+  .ccs-pool-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .ccs-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .ccs-card {
+    background: white;
+    border: 2px solid var(--teal);
+    border-radius: 10px;
+    padding: 12px 6px 6px;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 140px;
+    max-width: 200px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+  }
+  .ccs-card .ccs-card-term {
+    color: var(--teal-dark);
+    padding: 2px 8px;
+  }
+  .ccs-card-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .ccs-card-btn {
+    border: none;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.15s;
+  }
+  .ccs-card-btn.brady { background: #dbeafe; color: var(--navy); }
+  .ccs-card-btn.brady:hover { background: var(--navy); color: white; }
+  .ccs-card-btn.tachy { background: #fed7aa; color: var(--orange); }
+  .ccs-card-btn.tachy:hover { background: var(--orange); color: white; }
+  .ccs-card.flying-correct {
+    animation: flyCorrect 0.6s ease forwards;
+  }
+  .ccs-card.flying-wrong {
+    animation: flyWrong 0.5s ease forwards;
+  }
+  @keyframes flyCorrect {
+    0% { background: white; transform: scale(1); }
+    30% { background: #d1fae5; border-color: var(--green); transform: scale(1.08); }
+    100% { background: #d1fae5; border-color: var(--green); transform: scale(0.85); opacity: 0.6; }
+  }
+  @keyframes flyWrong {
+    0% { transform: scale(1); }
+    25% { transform: translateX(-8px) scale(1.02); background: #fee2e2; border-color: var(--red); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-4px); }
+    100% { transform: scale(1); background: white; border-color: var(--teal); }
+  }
+  .ccs-bins { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .ccs-bin {
+    border: 3px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 220px;
+    transition: all 0.2s;
+  }
+  .ccs-bin h5 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid;
+  }
+  .ccs-bin.brady {
+    background: #eff6ff;
+    border-color: var(--navy);
+  }
+  .ccs-bin.brady h5 { color: var(--navy); border-color: var(--navy); }
+  .ccs-bin.tachy {
+    background: #fff7ed;
+    border-color: var(--orange);
+  }
+  .ccs-bin.tachy h5 { color: var(--orange); border-color: var(--orange); }
+  .ccs-bin-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: white;
+    margin-left: 8px;
+  }
+  .ccs-bin-contents {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 100px;
+  }
+  .ccs-dropped {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    animation: dropIn 0.4s ease;
+  }
+  .ccs-dropped.correct {
+    background: #d1fae5;
+    color: var(--green);
+    border: 1px solid var(--green);
+  }
+  .ccs-dropped.wrong {
+    background: #fee2e2;
+    color: var(--red);
+    border: 1px solid var(--red);
+    text-decoration: line-through;
+  }
+  @keyframes dropIn {
+    from { transform: scale(0) rotate(-10deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  .ccs-final {
+    background: var(--teal-lite);
+    border: 2px solid var(--teal);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    display: none;
+  }
+  .ccs-final.show { display: block; }
+  .ccs-final h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    color: var(--teal-dark);
+    margin-bottom: 8px;
+  }
+
+  /* EKG Walk */
+  .ekg-stage {
+    background: var(--ink);
+    color: white;
+    border-radius: 16px;
+    padding: 40px 30px;
+    text-align: center;
+  }
+  .ekg-track {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0;
+    position: relative;
+  }
+  .ekg-track::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--teal);
+    opacity: 0.4;
+  }
+  .ekg-node {
+    background: white;
+    color: var(--teal-dark);
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    position: relative;
+    z-index: 2;
+    border: 3px solid var(--teal);
+    font-size: 12px;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .ekg-node.lit { background: var(--teal); color: white; transform: scale(1.2); box-shadow: 0 0 20px var(--teal); }
+  .ekg-label { font-size: 13px; color: #94a3b8; margin-top: 6px; }
+  .ekg-wave {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(26, 122, 110, 0.2);
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+  }
+
+  /* MCQ bank */
+  .mcq-wrapper { display: flex; flex-direction: column; gap: 20px; }
+  .mcq-q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 8px;
+  }
+  .mcq-q-text { font-size: 20px; font-weight: 500; margin-bottom: 20px; line-height: 1.4; }
+  .mcq-options { display: grid; gap: 10px; }
+  .mcq-opt {
+    background: white;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 18px;
+    text-align: left;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mcq-opt:hover:not(:disabled) { border-color: var(--teal); background: var(--teal-lite); }
+  .mcq-opt.correct { background: #d1fae5; border-color: var(--green); color: var(--green); font-weight: 600; }
+  .mcq-opt.wrong { background: #fee2e2; border-color: var(--red); color: var(--red); }
+  .mcq-opt:disabled { cursor: default; }
+  .mcq-explanation {
+    background: var(--yellow-bg);
+    border-left: 4px solid var(--amber);
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-size: 14px;
+    display: none;
+  }
+  .mcq-explanation.show { display: block; }
+  .mcq-progress {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--gray);
+    text-align: right;
+  }
+
+  /* SOAP Focus */
+  .soap-row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .soap-row:last-child { border-bottom: none; }
+  .soap-letter {
+    font-family: 'Fraunces', serif;
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .soap-s .soap-letter { color: var(--navy); }
+  .soap-o .soap-letter { color: #1e4a8a; }
+  .soap-a .soap-letter { color: var(--orange); }
+  .soap-p .soap-letter { color: var(--green); }
+  .soap-body h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  .soap-s .soap-body h4 { color: var(--navy); }
+  .soap-o .soap-body h4 { color: #1e4a8a; }
+  .soap-a .soap-body h4 { color: var(--orange); }
+  .soap-p .soap-body h4 { color: var(--green); }
+  .soap-body p { font-size: 15px; color: var(--ink); margin-bottom: 10px; }
+  .soap-terms { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .soap-term {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .soap-s .soap-term { background: #dbeafe; color: var(--navy); }
+  .soap-o .soap-term { background: #bfdbfe; color: #1e4a8a; }
+  .soap-a .soap-term { background: #fed7aa; color: var(--orange); }
+  .soap-p .soap-term { background: #bbf7d0; color: var(--green); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: #94a3b8;
+    padding: 40px 24px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  footer .f-title {
+    font-family: 'Fraunces', serif;
+    color: white;
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 700px) {
+    .hero h1 { font-size: 40px; }
+    .section-head h2 { font-size: 28px; }
+    .soap-row { grid-template-columns: 60px 1fr; gap: 12px; }
+    .soap-letter { font-size: 40px; }
+    .pcs-prompt { font-size: 32px; padding: 24px; }
+    .ccs-bins { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ TOP BAR ═══ -->
+<div class="topbar">
+  <div class="logo">DCITH · HS1B</div>
+  <div class="phase">Phase 3 · Week 7 · Cardiovascular</div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Phase 3 · Rotation B · Vital Signs and Flow</div>
+    <h1>Week 7:<br><em>Cardiovascular System</em></h1>
+    <p>Every SOAP note you will write this week flows through these 25 terms. Meet Ms. Evelyn Carter, learn the rhythm, and play your way to mastery before the Boards.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="val">25</div><div class="lbl">W7 Terms</div></div>
+      <div class="stat"><div class="val">5</div><div class="lbl">Term Groups</div></div>
+      <div class="stat"><div class="val">6</div><div class="lbl">Live Games</div></div>
+      <div class="stat"><div class="val">1</div><div class="lbl">Patient</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav-tabs">
+  <div class="nav-inner">
+    <button class="tab-btn active" data-tab="overview"><span class="emoji">🩺</span>Overview</button>
+    <button class="tab-btn" data-tab="framework"><span class="emoji">📊</span>Clinical Framework</button>
+    <button class="tab-btn" data-tab="terms"><span class="emoji">📖</span>25 Terms</button>
+    <button class="tab-btn" data-tab="soap"><span class="emoji">📝</span>SOAP Focus</button>
+    <button class="tab-btn" data-tab="games"><span class="emoji">🎮</span>Games & Competition</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ─── OVERVIEW ─── -->
+<section class="panel active" id="overview">
+  <div class="section-head">
+    <div class="kicker">Monday · Grand Rounds</div>
+    <h2>Meet Ms. Evelyn Carter</h2>
+    <div class="sub">Every clinical term this week lives inside her story. Read her chart, then learn her language.</div>
+  </div>
+
+  <div class="patient-card">
+    <h3>DCITH Outpatient Cardiology · Exam Room 4</h3>
+    <div class="patient-grid">
+      <div class="pg-item"><div class="pg-label">Patient</div><div class="pg-val">Ms. Evelyn Carter</div></div>
+      <div class="pg-item"><div class="pg-label">MRN</div><div class="pg-val">00617</div></div>
+      <div class="pg-item"><div class="pg-label">Age / Sex</div><div class="pg-val">58 · Female</div></div>
+      <div class="pg-item"><div class="pg-label">Occupation</div><div class="pg-val">Home Health Aide · Ward 7</div></div>
+      <div class="pg-item"><div class="pg-label">PMH</div><div class="pg-val">Hypertension (8 yrs)</div></div>
+      <div class="pg-item"><div class="pg-label">Medication</div><div class="pg-val">Lisinopril 10 mg</div></div>
+      <div class="pg-item"><div class="pg-label">Family Hx</div><div class="pg-val">Father · MI at 62</div></div>
+      <div class="pg-item"><div class="pg-label">Allergies</div><div class="pg-val">None Known</div></div>
+    </div>
+    <div class="quote-box">"My heart has been racing and I get tired climbing the stairs to my apartment."</div>
+    <div class="vitals-row">
+      <div class="vital-chip bad">BP 162/94</div>
+      <div class="vital-chip bad">HR 102 irreg</div>
+      <div class="vital-chip ok">RR 18</div>
+      <div class="vital-chip ok">SpO₂ 97%</div>
+      <div class="vital-chip ok">Temp 37.0°C</div>
+    </div>
+  </div>
+
+  <div class="week-goals">
+    <h4>🎯 By Friday, you will be able to</h4>
+    <ul>
+      <li>Take a blood pressure and classify it using the Phase 3 staging chart.</li>
+      <li>Identify the P wave, QRS complex, and T wave on a basic EKG strip.</li>
+      <li>Distinguish bradycardia, tachycardia, and arrhythmia by pulse characteristics.</li>
+      <li>Document cardiovascular findings in SOAP format using at least 8 W7 formulary terms.</li>
+      <li>Explain why cardiovascular disease hits Wards 7 and 8 harder than other parts of DC.</li>
+    </ul>
+  </div>
+
+  <div style="background: white; border: 1px solid var(--line); border-radius: 12px; padding: 28px;">
+    <h3 style="font-family: 'Fraunces', serif; font-size: 22px; color: var(--teal-dark); margin-bottom: 12px;">Why Ms. Carter matters to us</h3>
+    <p style="font-size: 15px; margin-bottom: 12px;">Ms. Carter is not a textbook. She is a 58-year-old Black woman working a physically demanding job in Ward 7 — the part of DC with the highest cardiovascular mortality rate in the city. The medicine she takes is the same medicine thousands of her neighbors take. The blood pressure we will classify today is the blood pressure her family members live with every day.</p>
+    <p style="font-size: 15px;">The vocabulary you build this week is the vocabulary her doctors use to save her life. Learn it like you mean it.</p>
+  </div>
+</section>
+
+<!-- ─── CLINICAL FRAMEWORK ─── -->
+<section class="panel" id="framework">
+  <div class="section-head">
+    <div class="kicker">Wednesday · OR/Clinic Lab</div>
+    <h2>The Cardiac Cycle · BP Staging · EKG Basics</h2>
+    <div class="sub">Three frameworks, one oxygen delivery system. Get these right and the rest of the phase gets easier.</div>
+  </div>
+
+  <div class="content-section">
+    <h3>1. The Cardiac Cycle</h3>
+    <p class="intro">Two phases, one pump. Every heartbeat is a squeeze and a refill.</p>
+    <table class="data-table">
+      <thead><tr><th>Phase</th><th>What Happens</th><th>In the BP Reading</th></tr></thead>
+      <tbody>
+        <tr><td class="term-cell">SYSTOLE</td><td>Ventricles <strong>contract</strong>. Blood is pushed out of the heart into the aorta.</td><td>The <strong>TOP number</strong> (e.g., 162 in 162/94). Peak arterial pressure.</td></tr>
+        <tr><td class="term-cell">DIASTOLE</td><td>Ventricles <strong>relax</strong>. Chambers refill for the next beat.</td><td>The <strong>BOTTOM number</strong> (e.g., 94 in 162/94). Resting pressure.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="content-section">
+    <h3>2. Blood Pressure Staging</h3>
+    <p class="intro">The JNC chart every intern memorizes. Use it to classify Ms. Carter's BP of 162/94.</p>
+    <table class="data-table">
+      <thead><tr><th>Category</th><th>Systolic</th><th>Diastolic</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><span class="stage-normal">Normal</span></td><td>&lt; 120</td><td>AND &lt; 80</td><td>Healthy range</td></tr>
+        <tr><td><span class="stage-elevated">Elevated</span></td><td>120–129</td><td>AND &lt; 80</td><td>Lifestyle counseling</td></tr>
+        <tr><td><span class="stage-s1">Stage 1 HTN</span></td><td>130–139</td><td>OR 80–89</td><td>Medication may begin</td></tr>
+        <tr><td><span class="stage-s2">Stage 2 HTN</span></td><td>≥ 140</td><td>OR ≥ 90</td><td>Medication + follow-up</td></tr>
+        <tr><td><span class="stage-crisis">Hypertensive Crisis</span></td><td>&gt; 180</td><td>AND/OR &gt; 120</td><td>EMERGENCY</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top: 16px; color: var(--navy); font-style: italic;">→ Ms. Carter's BP today is 162/94. What stage? (Answer: Stage 2 HTN.)</p>
+  </div>
+
+  <div class="content-section">
+    <h3>3. EKG Basics</h3>
+    <p class="intro">P-QRS-T. Three waveforms. One rhythm. Deep EKG interpretation waits for W9.</p>
+    <table class="data-table">
+      <thead><tr><th>Waveform</th><th>What It Represents</th><th>Normal Duration</th></tr></thead>
+      <tbody>
+        <tr><td class="term-cell">P wave</td><td>ATRIAL contraction. SA node fires.</td><td>&lt; 0.12 seconds</td></tr>
+        <tr><td class="term-cell">QRS complex</td><td>VENTRICULAR contraction. The big squeeze.</td><td>0.06–0.10 seconds</td></tr>
+        <tr><td class="term-cell">T wave</td><td>VENTRICULAR recovery. Electrical reset.</td><td>Variable</td></tr>
+        <tr><td class="term-cell">Rate</td><td>Count QRS in 6s strip, × 10.</td><td>Target 60–100 bpm</td></tr>
+        <tr><td class="term-cell">Rhythm</td><td>Are R-R intervals regular?</td><td>Regular = sinus</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ─── TERMS ─── -->
+<section class="panel" id="terms">
+  <div class="section-head">
+    <div class="kicker">Formulary · Phase 3 · Week 7</div>
+    <h2>The 25 Terms</h2>
+    <div class="sub">Organized in five groups of five. Master these by Friday for the Boards.</div>
+  </div>
+  <div id="terms-container"></div>
+</section>
+
+<!-- ─── SOAP FOCUS ─── -->
+<section class="panel" id="soap">
+  <div class="section-head">
+    <div class="kicker">EHR Entry 5 · Wednesday</div>
+    <h2>SOAP Focus: Ms. Carter's Case</h2>
+    <div class="sub">Where the vocabulary lands. Color-coded by section — same colors appear in the EHR Entry 5 response boxes.</div>
+  </div>
+
+  <div class="soap-row soap-s">
+    <div class="soap-letter">S</div>
+    <div class="soap-body">
+      <h4>Subjective — the patient's words</h4>
+      <p>"My heart has been racing." "I get tired climbing the stairs." Report associated symptoms and any denials. The patient's lived experience — what she feels.</p>
+      <div class="soap-terms">
+        <span class="soap-term">palpitation</span>
+        <span class="soap-term">angina</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="soap-row soap-o">
+    <div class="soap-letter">O</div>
+    <div class="soap-body">
+      <h4>Objective — what you measure</h4>
+      <p>BP 162/94, HR 102 irregular, RR 18, SpO₂ 97%. Auscultation findings. EKG interpretation. This is the data section — every vital with units, every abnormality flagged.</p>
+      <div class="soap-terms">
+        <span class="soap-term">systole</span>
+        <span class="soap-term">diastole</span>
+        <span class="soap-term">hypertension</span>
+        <span class="soap-term">tachycardia</span>
+        <span class="soap-term">arrhythmia</span>
+        <span class="soap-term">murmur</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="soap-row soap-a">
+    <div class="soap-letter">A</div>
+    <div class="soap-body">
+      <h4>Assessment — your clinical thinking</h4>
+      <p>"Stage 2 hypertension with irregular rhythm — rule out atrial fibrillation." Working diagnosis with at least one supporting finding from the O section.</p>
+      <div class="soap-terms">
+        <span class="soap-term">hypertension</span>
+        <span class="soap-term">arrhythmia</span>
+        <span class="soap-term">ischemia</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="soap-row soap-p">
+    <div class="soap-letter">P</div>
+    <div class="soap-body">
+      <h4>Plan — what we do next</h4>
+      <p>12-lead EKG. BMP + lipid panel. Cardiology follow-up in 1 week. Patient educated on stair-climbing warning signs. Numbered items, most urgent first.</p>
+      <div class="soap-terms">
+        <span class="soap-term">perfusion</span>
+        <span class="soap-term">infarction (precautions)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GAMES ─── -->
+<section class="panel" id="games">
+  <div class="games-intro">
+    <h3>Games &amp; Competition</h3>
+    <p>Six ways to move the terms from short-term to automatic. Trash ball, relays, sorts, walks, showdowns. Pick one, push the desks back, and play. These games are built to run anywhere from 5 to 20 minutes.</p>
+  </div>
+
+  <div class="game-menu">
+    <button class="game-tile" data-game="mcq">
+      <div class="g-emoji">🧠</div>
+      <h5>MCQ Sprint</h5>
+      <div class="g-desc">10 vignette-style questions. Beat the clock. Boards prep.</div>
+      <div class="g-tags"><span class="g-tag">Solo</span><span class="g-tag">10 min</span></div>
+    </button>
+
+    <button class="game-tile" data-game="trashball">
+      <div class="g-emoji">🏀</div>
+      <h5>Trash Ball Rounds</h5>
+      <div class="g-desc">Answer to earn a shot. 3 teams. Scoreboard. Push desks back.</div>
+      <div class="g-tags"><span class="g-tag">Team</span><span class="g-tag">15 min</span><span class="g-tag">Movement</span></div>
+    </button>
+
+    <button class="game-tile" data-game="pulse">
+      <div class="g-emoji">⚡</div>
+      <h5>Pulse Check Showdown</h5>
+      <div class="g-desc">Stand up for tachycardia, sit for bradycardia. Rapid-fire.</div>
+      <div class="g-tags"><span class="g-tag">Whole Class</span><span class="g-tag">5 min</span><span class="g-tag">Movement</span></div>
+    </button>
+
+    <button class="game-tile" data-game="relay">
+      <div class="g-emoji">🔗</div>
+      <h5>Vocabulary Relay</h5>
+      <div class="g-desc">Match term to definition. First team to clear the board wins.</div>
+      <div class="g-tags"><span class="g-tag">Team</span><span class="g-tag">10 min</span></div>
+    </button>
+
+    <button class="game-tile" data-game="codesort">
+      <div class="g-emoji">🫀</div>
+      <h5>Fast vs. Slow Sort</h5>
+      <div class="g-desc">Sort cards into BRADY vs. TACHY bins before the buzzer.</div>
+      <div class="g-tags"><span class="g-tag">Pairs</span><span class="g-tag">5 min</span><span class="g-tag">Kinesthetic</span></div>
+    </button>
+
+    <button class="game-tile" data-game="ekgwalk">
+      <div class="g-emoji">🚶</div>
+      <h5>EKG Walk</h5>
+      <div class="g-desc">Walk the conduction pathway: SA → AV → Bundle → Purkinje.</div>
+      <div class="g-tags"><span class="g-tag">Kinesthetic</span><span class="g-tag">5 min</span><span class="g-tag">Movement</span></div>
+    </button>
+  </div>
+
+  <div id="game-stage-mcq" class="game-stage hidden">
+    <div class="mcq-wrapper">
+      <h3 style="font-family: 'Fraunces', serif; font-size: 28px; color: var(--teal-dark);">🧠 MCQ Sprint — Boards-style</h3>
+      <p style="color: var(--gray); margin-bottom: 8px;">Clinical vignettes. Pick the best answer. Explanations appear after each question. Your score is tracked at the bottom.</p>
+      <div class="mcq-progress" id="mcq-progress">Question 1 of 10</div>
+      <div id="mcq-question-body"></div>
+      <div class="tb-controls" style="justify-content: space-between;">
+        <button class="btn btn-ghost" onclick="resetMCQ()">Restart</button>
+        <button class="btn btn-teal" id="mcq-next-btn" onclick="nextMCQ()" disabled>Next →</button>
+      </div>
+      <div id="mcq-scorecard" style="display:none; background: var(--teal-lite); border-radius: 12px; padding: 24px; text-align: center;">
+        <h4 style="font-family: 'Fraunces', serif; font-size: 32px; color: var(--teal-dark); margin-bottom: 8px;" id="mcq-final">—</h4>
+        <p id="mcq-feedback" style="color: var(--gray);">—</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="game-stage-trashball" class="game-stage hidden">
+    <div class="tb-wrapper">
+      <h3 style="font-family: 'Fraunces', serif; font-size: 28px; color: var(--teal-dark);">🏀 Trash Ball Rounds</h3>
+      <p style="color: var(--gray);">Divide the class into 3 teams. Click a team card to add 1 point when they answer correctly. After each correct answer, give them one shot at the bin: 3 ft = +1, 6 ft = +2, 10 ft = +3. First to 15 wins.</p>
+
+      <div class="tb-scoreboard">
+        <div class="tb-team t1" onclick="tbScore(1, 1)">
+          <div class="tb-name">Team Systole</div>
+          <div class="tb-score" id="tb-s1">0</div>
+          <div style="font-size: 11px; margin-top: 4px; opacity: 0.7;">tap to add 1</div>
+        </div>
+        <div class="tb-team t2" onclick="tbScore(2, 1)">
+          <div class="tb-name">Team Diastole</div>
+          <div class="tb-score" id="tb-s2">0</div>
+          <div style="font-size: 11px; margin-top: 4px; opacity: 0.7;">tap to add 1</div>
+        </div>
+        <div class="tb-team t3" onclick="tbScore(3, 1)">
+          <div class="tb-name">Team Perfusion</div>
+          <div class="tb-score" id="tb-s3">0</div>
+          <div style="font-size: 11px; margin-top: 4px; opacity: 0.7;">tap to add 1</div>
+        </div>
+      </div>
+
+      <div class="tb-question" id="tb-question">Click "Next Question" to begin.</div>
+      <div class="tb-answer" id="tb-answer"></div>
+      <div class="tb-controls">
+        <button class="btn btn-teal" onclick="tbNext()">Next Question →</button>
+        <button class="btn btn-orange" onclick="tbReveal()">Reveal Answer</button>
+        <button class="btn btn-ghost" onclick="tbReset()">Reset Scores</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="game-stage-pulse" class="game-stage hidden">
+    <div class="pcs-wrapper">
+      <h3 style="font-family: 'Fraunces', serif; font-size: 28px; color: var(--teal-dark);">⚡ Pulse Check Showdown</h3>
+      <p class="pcs-instruction">Students STAND if the prompt is <strong>TACHYCARDIA</strong>. Students SIT if the prompt is <strong>BRADYCARDIA</strong>. Students RAISE BOTH HANDS if it is <strong>NORMAL</strong>. Rapid fire — the last one to move sits out.</p>
+      <div class="pcs-prompt" id="pcs-prompt">
+        <div style="font-size: 28px; color: var(--gray); font-family: 'IBM Plex Sans', sans-serif; font-weight: 500;">Click NEXT to begin</div>
+      </div>
+      <div id="pcs-reveal" class="pcs-reveal-box">
+        <div class="pcs-reveal-label">ANSWER</div>
+        <div class="pcs-reveal-answer" id="pcs-reveal-text">—</div>
+      </div>
+      <div class="pcs-score-row">
+        <div class="pcs-counter">
+          <span id="pcs-counter-num">0</span>
+          <span class="pcs-counter-lbl">prompts shown</span>
+        </div>
+      </div>
+      <div class="tb-controls" style="justify-content: center;">
+        <button class="btn btn-teal" onclick="pcsNext()">Next Prompt →</button>
+        <button class="btn btn-orange" onclick="pcsReveal()">💡 Reveal Answer</button>
+        <button class="btn btn-ghost" onclick="pcsReset()">🔄 Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="game-stage-relay" class="game-stage hidden">
+    <div class="relay-wrapper">
+      <h3 style="font-family: 'Fraunces', serif; font-size: 28px; color: var(--teal-dark);">🔗 Vocabulary Relay</h3>
+      <p style="color: var(--gray);">Click a term, then click its matching definition. Matched pairs turn green. Clear all 8 to win.</p>
+      <div class="relay-board">
+        <div class="relay-col">
+          <h5>Terms</h5>
+          <div id="relay-terms"></div>
+        </div>
+        <div class="relay-col">
+          <h5>Definitions</h5>
+          <div id="relay-defs"></div>
+        </div>
+      </div>
+      <div class="tb-controls">
+        <button class="btn btn-teal" onclick="relayReset()">🔄 Reshuffle</button>
+        <div id="relay-status" style="font-weight:700; color: var(--teal-dark); align-self: center;">0 / 8 matched</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="game-stage-codesort" class="game-stage hidden">
+    <div class="ccs-wrapper">
+      <h3 style="font-family: 'Fraunces', serif; font-size: 28px; color: var(--teal-dark);">🫀 Fast vs. Slow Sort</h3>
+      <p style="color: var(--gray);">Each card has two buttons — <strong style="color:var(--navy)">← BRADY</strong> (slow) or <strong style="color:var(--orange)">TACHY →</strong> (fast). Tap the button for where it belongs. Correct answers flash green (+1). Wrong answers flash red (−1). 60 seconds on the clock.</p>
+
+      <div class="ccs-header-row">
+        <div class="ccs-timer" id="ccs-timer">⏱ 60s</div>
+        <div class="ccs-score-live" id="ccs-score">Score: 0</div>
+      </div>
+
+      <div class="ccs-bins">
+        <div class="ccs-bin brady">
+          <h5>BRADY (slow) <span class="ccs-bin-count" id="ccs-brady-count">0</span></h5>
+          <div class="ccs-bin-contents" id="ccs-brady-bin"></div>
+        </div>
+        <div class="ccs-bin tachy">
+          <h5>TACHY (fast) <span class="ccs-bin-count" id="ccs-tachy-count">0</span></h5>
+          <div class="ccs-bin-contents" id="ccs-tachy-bin"></div>
+        </div>
+      </div>
+
+      <div class="ccs-pool-wrapper">
+        <div class="ccs-pool-label">Cards to sort — tap BRADY or TACHY on each card</div>
+        <div class="ccs-pool" id="ccs-pool"></div>
+      </div>
+
+      <div class="ccs-final" id="ccs-final">
+        <h4 id="ccs-final-score">—</h4>
+        <p id="ccs-final-feedback" style="color: var(--gray);">—</p>
+      </div>
+
+      <div class="tb-controls" style="justify-content: center;">
+        <button class="btn btn-teal" onclick="ccsStart()">▶ Start 60s</button>
+        <button class="btn btn-ghost" onclick="ccsReset()">🔄 Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="game-stage-ekgwalk" class="game-stage hidden">
+    <div class="ekg-stage">
+      <h3 style="font-family: 'Fraunces', serif; font-size: 28px; color: white; margin-bottom: 12px;">🚶 EKG Walk — the Electrical Pathway</h3>
+      <p style="opacity: 0.8; margin-bottom: 20px;">Tape the floor with the 4 stops. Students walk the conduction pathway to the beat. Click PLAY to light up each node in rhythm (60 bpm). Say the node name out loud as you reach it.</p>
+      <div class="ekg-track">
+        <div>
+          <div class="ekg-node" id="ekg-1">SA<br>node</div>
+          <div class="ekg-label">Start</div>
+        </div>
+        <div>
+          <div class="ekg-node" id="ekg-2">AV<br>node</div>
+          <div class="ekg-label">Delay</div>
+        </div>
+        <div>
+          <div class="ekg-node" id="ekg-3">Bundle<br>of His</div>
+          <div class="ekg-label">Down</div>
+        </div>
+        <div>
+          <div class="ekg-node" id="ekg-4">Purkinje<br>Fibers</div>
+          <div class="ekg-label">Squeeze</div>
+        </div>
+      </div>
+      <div class="ekg-wave" id="ekg-wave">— · — · — · — · Press PLAY</div>
+      <div class="tb-controls" style="justify-content: center; margin-top: 20px;">
+        <button class="btn btn-teal" onclick="ekgStart()">▶ Play (60 bpm)</button>
+        <button class="btn btn-orange" onclick="ekgStart(100)">▶ Tachy (100 bpm)</button>
+        <button class="btn btn-navy" onclick="ekgStart(45)">▶ Brady (45 bpm)</button>
+        <button class="btn btn-ghost" onclick="ekgStop()">■ Stop</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="f-title">DC International Teaching Hospital</div>
+  <div>HS1B Medical Terminology · Phase 3: Vital Signs and Flow · Week 7: Cardiovascular</div>
+  <div style="margin-top: 10px; font-size: 12px; opacity: 0.7;">Designed for the Academy of Health Sciences · DC International School · Mr. Patel</div>
+</footer>
+
+<script>
+  // ═══ TERMS DATA ═══
+  const TERMS = {
+    'Heart Anatomy': [
+      {t:'myocardium', r:'my/o + cardi/o + -um', d:'The muscular middle layer of the heart wall — contracts to pump blood.', c:'"Myocardial infarction confirmed — troponin markedly elevated."'},
+      {t:'pericardium', r:'peri- + cardi/o + -um', d:'The double-layered fibrous sac surrounding and protecting the heart.', c:'"Pericardial friction rub auscultated at the left sternal border."'},
+      {t:'endocardium', r:'endo- + cardi/o + -um', d:'The smooth inner lining of the heart chambers and valves.', c:'"Endocarditis suspected — blood cultures drawn before antibiotics."'},
+      {t:'atrium', r:'atri/o + -um', d:'An upper receiving chamber of the heart.', c:'"Left atrial enlargement noted on echocardiogram."'},
+      {t:'ventricle', r:'ventricul/o + -e', d:'A lower pumping chamber. Left ventricle sends blood to the body.', c:'"Left ventricular ejection fraction 35 percent — moderately reduced."'},
+    ],
+    'Vessels & Circulation': [
+      {t:'artery', r:'arteri/o + -y', d:'Thick-walled vessel carrying blood AWAY from the heart.', c:'"Radial artery palpated for arterial blood gas sampling."'},
+      {t:'vein', r:'ven/o, phleb/o', d:'Thinner-walled vessel carrying blood TOWARD the heart.', c:'"Antecubital vein selected for venipuncture — good patency."'},
+      {t:'capillary', r:'capill/o (hair-like)', d:'Smallest blood vessel — site of gas and nutrient exchange.', c:'"Capillary refill less than 2 seconds — adequate peripheral perfusion."'},
+      {t:'aorta', r:'aort/o', d:'Largest artery in the body — oxygenated blood from left ventricle to systemic circulation.', c:'"Aortic root dilation noted — cardiology follow-up scheduled."'},
+      {t:'vena cava', r:'Latin: hollow vein', d:'The two largest veins returning deoxygenated blood to the right atrium.', c:'"Central line tip confirmed in superior vena cava on chest X-ray."'},
+    ],
+    'Rhythm & Electrical Activity': [
+      {t:'sinus rhythm', r:'sinus (SA node) + rhythm', d:'The normal heart rhythm from the SA node. Rate 60–100 bpm in adults.', c:'"Normal sinus rhythm at 78 — no ectopy noted."'},
+      {t:'bradycardia', r:'brady- + cardi/o + -ia', d:'Heart rate LESS THAN 60 bpm in an adult.', c:'"Bradycardia at 48 — patient symptomatic with dizziness on standing."'},
+      {t:'tachycardia', r:'tachy- + cardi/o + -ia', d:'Heart rate GREATER THAN 100 bpm in an adult.', c:'"Sinus tachycardia at 118 — associated with reported anxiety."'},
+      {t:'arrhythmia', r:'a- + rhythm/o + -ia', d:'Any irregularity in heart rhythm, rate, or conduction.', c:'"Irregularly irregular pulse — arrhythmia noted — 12-lead EKG ordered."'},
+      {t:'palpitation', r:'palpit/o + -ation', d:'The patient\u2019s subjective awareness of their own heartbeat.', c:'"Patient reports palpitations lasting approximately 2 minutes after stairs."'},
+    ],
+    'Blood Pressure & Perfusion': [
+      {t:'systole', r:'systol/o (contraction)', d:'The CONTRACTION phase — the top number in a BP reading.', c:'"Systolic blood pressure elevated at 162 — Stage 2 hypertension range."'},
+      {t:'diastole', r:'diastol/o (dilation)', d:'The RELAXATION phase — the bottom number in a BP reading.', c:'"Diastolic pressure of 94 confirms Stage 2 hypertension."'},
+      {t:'hypertension', r:'hyper- + tens/o + -ion', d:'Persistently elevated blood pressure. Stage 2: ≥ 140 over ≥ 90.', c:'"Hypertension Stage 2 — lisinopril dose to be reassessed today."'},
+      {t:'hypotension', r:'hypo- + tens/o + -ion', d:'Abnormally low BP — generally systolic less than 90.', c:'"Orthostatic hypotension noted — systolic dropped 25 points on standing."'},
+      {t:'perfusion', r:'per- + fus/o + -ion', d:'Flow of oxygenated blood through tissue.', c:'"Peripheral perfusion intact — warm, pink, capillary refill brisk."'},
+    ],
+    'Cardiac Pathology & Clinical Signs': [
+      {t:'ischemia', r:'isch/o + -emia', d:'Insufficient blood flow — oxygen demand exceeds supply. Reversible.', c:'"ST depression on EKG consistent with myocardial ischemia during exertion."'},
+      {t:'infarction', r:'infarct/o + -ion', d:'Tissue death from prolonged ischemia. MI = heart attack.', c:'"Anterior wall MI — infarction evident on EKG and confirmed by troponin."'},
+      {t:'angina', r:'angin/o (tightness)', d:'Chest pain from myocardial ischemia. Unstable angina = emergency.', c:'"Patient reports angina-like chest tightness with stair climbing for 2 weeks."'},
+      {t:'murmur', r:'Latin: muttering', d:'Abnormal heart sound from turbulent blood flow through a valve.', c:'"Grade 2 of 6 systolic ejection murmur auscultated at the right upper sternal border."'},
+      {t:'edema', r:'Greek: swelling', d:'Fluid accumulation in tissues. Peripheral edema can signal heart failure.', c:'"2+ pitting edema bilateral lower extremities — daily weights ordered."'},
+    ],
+  };
+
+  // ═══ NAV ═══
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ═══ RENDER TERMS ═══
+  const termsContainer = document.getElementById('terms-container');
+  Object.entries(TERMS).forEach(([group, items]) => {
+    const grp = document.createElement('div');
+    grp.className = 'terms-group';
+    grp.innerHTML = `<h4>${group}</h4><div class="terms-grid">${items.map(i => `
+      <div class="term-card">
+        <div class="t-name">${i.t}</div>
+        <div class="t-root">${i.r}</div>
+        <div class="t-def">${i.d}</div>
+        <div class="t-clinical">${i.c}</div>
+      </div>`).join('')}</div>`;
+    termsContainer.appendChild(grp);
+  });
+
+  // ═══ GAME MENU ═══
+  const gameStages = {
+    mcq: document.getElementById('game-stage-mcq'),
+    trashball: document.getElementById('game-stage-trashball'),
+    pulse: document.getElementById('game-stage-pulse'),
+    relay: document.getElementById('game-stage-relay'),
+    codesort: document.getElementById('game-stage-codesort'),
+    ekgwalk: document.getElementById('game-stage-ekgwalk'),
+  };
+  document.querySelectorAll('.game-tile').forEach(tile => {
+    tile.addEventListener('click', () => {
+      document.querySelectorAll('.game-tile').forEach(t => t.classList.remove('active'));
+      Object.values(gameStages).forEach(s => s.classList.add('hidden'));
+      tile.classList.add('active');
+      gameStages[tile.dataset.game].classList.remove('hidden');
+      gameStages[tile.dataset.game].scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  // ═══ MCQ SPRINT ═══
+  const MCQ_QUESTIONS = [
+    { q: 'Ms. Carter\'s BP is 162/94. Per the Phase 3 staging chart, how do you classify this?', opts: ['Normal', 'Elevated', 'Stage 1 Hypertension', 'Stage 2 Hypertension'], a: 3, ex: 'Stage 2 HTN = systolic ≥140 OR diastolic ≥90. Her 162 and 94 both qualify.' },
+    { q: 'A patient\'s pulse is 48 bpm and regular. What is the correct term?', opts: ['Tachycardia', 'Bradycardia', 'Arrhythmia', 'Normal sinus rhythm'], a: 1, ex: 'Bradycardia = HR less than 60 in an adult. Rhythm is regular so it is not arrhythmia.' },
+    { q: 'Which term describes the relaxation phase of the cardiac cycle (bottom BP number)?', opts: ['Systole', 'Diastole', 'Perfusion', 'Ischemia'], a: 1, ex: 'Diastole = ventricles relax and refill. The bottom number in a BP reading.' },
+    { q: 'Which vessel type carries blood AWAY from the heart?', opts: ['Vein', 'Capillary', 'Artery', 'Vena cava'], a: 2, ex: 'Arteries carry blood AWAY. Veins carry blood TOWARD. Mnemonic: A for Away.' },
+    { q: 'A patient reports the subjective sensation of a racing or fluttering heart. What is the documentation term?', opts: ['Angina', 'Palpitation', 'Arrhythmia', 'Edema'], a: 1, ex: 'Palpitation = patient\'s awareness of their own heartbeat. Arrhythmia is what WE measure; palpitation is what THEY feel.' },
+    { q: 'Which term means tissue death from prolonged ischemia?', opts: ['Ischemia', 'Infarction', 'Angina', 'Perfusion'], a: 1, ex: 'Ischemia is reversible (demand > supply). Infarction = the tissue has DIED.' },
+    { q: 'A 2+ pitting lower extremity finding in a patient with heart failure is called:', opts: ['Cyanosis', 'Edema', 'Murmur', 'Ischemia'], a: 1, ex: 'Edema = abnormal fluid accumulation in tissues. Peripheral edema often signals right-sided heart failure.' },
+    { q: 'The EKG waveform that represents ventricular contraction is:', opts: ['P wave', 'QRS complex', 'T wave', 'PR interval'], a: 1, ex: 'QRS = ventricular contraction (the big squeeze). P wave = atrial contraction. T wave = ventricular recovery.' },
+    { q: 'Which term describes blood flow reaching tissues adequately?', opts: ['Perfusion', 'Infarction', 'Ischemia', 'Hypertension'], a: 0, ex: 'Perfusion = the flow of oxygenated blood THROUGH tissues. Good perfusion = tissues get the oxygen they need.' },
+    { q: 'Ms. Carter\'s pulse is described as "irregularly irregular." What term do you document?', opts: ['Bradycardia', 'Sinus rhythm', 'Arrhythmia', 'Hypertension'], a: 2, ex: 'Arrhythmia = any irregularity in rhythm. "Irregularly irregular" classically suggests atrial fibrillation, which is a type of arrhythmia.' },
+  ];
+
+  let mcqIndex = 0, mcqScore = 0, mcqAnswered = false;
+  const mcqQBody = document.getElementById('mcq-question-body');
+  const mcqProg = document.getElementById('mcq-progress');
+  const mcqNext = document.getElementById('mcq-next-btn');
+  const mcqCard = document.getElementById('mcq-scorecard');
+
+  function renderMCQ() {
+    if (mcqIndex >= MCQ_QUESTIONS.length) {
+      mcqQBody.innerHTML = '';
+      mcqProg.textContent = '';
+      mcqCard.style.display = 'block';
+      document.getElementById('mcq-final').textContent = `${mcqScore} / ${MCQ_QUESTIONS.length}`;
+      const pct = (mcqScore / MCQ_QUESTIONS.length) * 100;
+      let fb = '';
+      if (pct >= 80) fb = '🎯 Board-ready. Ms. Carter is in safe hands.';
+      else if (pct >= 60) fb = '📈 Solid. Revisit the terms you missed and try again.';
+      else fb = '📖 Back to Grand Rounds notes — you are close but not there yet.';
+      document.getElementById('mcq-feedback').textContent = fb;
+      mcqNext.disabled = true;
+      return;
+    }
+    mcqCard.style.display = 'none';
+    const q = MCQ_QUESTIONS[mcqIndex];
+    mcqProg.textContent = `Question ${mcqIndex + 1} of ${MCQ_QUESTIONS.length}  ·  Score ${mcqScore}`;
+    mcqQBody.innerHTML = `
+      <div class="mcq-q-num">VIGNETTE ${mcqIndex + 1}</div>
+      <div class="mcq-q-text">${q.q}</div>
+      <div class="mcq-options">${q.opts.map((o, i) => `<button class="mcq-opt" data-i="${i}">${String.fromCharCode(65 + i)}. ${o}</button>`).join('')}</div>
+      <div class="mcq-explanation" id="mcq-exp">${q.ex}</div>
+    `;
+    mcqAnswered = false;
+    mcqNext.disabled = true;
+    document.querySelectorAll('.mcq-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        if (mcqAnswered) return;
+        mcqAnswered = true;
+        const selected = +opt.dataset.i;
+        document.querySelectorAll('.mcq-opt').forEach((o, i) => {
+          o.disabled = true;
+          if (i === q.a) o.classList.add('correct');
+          else if (i === selected) o.classList.add('wrong');
+        });
+        if (selected === q.a) mcqScore++;
+        document.getElementById('mcq-exp').classList.add('show');
+        mcqNext.disabled = false;
+      });
+    });
+  }
+  function nextMCQ() { mcqIndex++; renderMCQ(); }
+  function resetMCQ() { mcqIndex = 0; mcqScore = 0; renderMCQ(); }
+  renderMCQ();
+
+  // ═══ TRASH BALL ═══
+  const TB_QUESTIONS = [
+    { q: 'The top number in a BP reading represents what phase?', a: 'Systole (ventricular contraction)' },
+    { q: 'A heart rate of 48 bpm is called?', a: 'Bradycardia' },
+    { q: 'Tissue death from prolonged ischemia is called?', a: 'Infarction' },
+    { q: 'The chamber that pumps blood to the body is the?', a: 'Left ventricle' },
+    { q: 'The largest artery in the body is the?', a: 'Aorta' },
+    { q: 'Define "perfusion" in one sentence.', a: 'The flow of oxygenated blood through tissues.' },
+    { q: 'What vital sign correlates with the term "tachycardia"?', a: 'Heart rate greater than 100 bpm' },
+    { q: 'Stage 2 hypertension begins at what BP?', a: '≥140 systolic OR ≥90 diastolic' },
+    { q: 'Which EKG waveform represents ventricular contraction?', a: 'QRS complex' },
+    { q: 'A patient reports the feeling of their heart racing. Clinical term?', a: 'Palpitation' },
+    { q: 'The muscular middle layer of the heart wall is called?', a: 'Myocardium' },
+    { q: 'Name three things carried by the arterial system.', a: 'Oxygen, nutrients, hormones (any 3)' },
+    { q: 'Which vessel carries blood TOWARD the heart?', a: 'Vein' },
+    { q: '"Irregularly irregular" pulse suggests what type of rhythm?', a: 'Arrhythmia (often atrial fibrillation)' },
+    { q: 'Peripheral edema in heart failure indicates backup in which side of the heart?', a: 'Right side of the heart' },
+    { q: 'Give two medications a hypertensive patient might take.', a: 'Lisinopril, metoprolol, amlodipine, HCTZ (any 2)' },
+  ];
+  let tbIndex = -1;
+  function tbNext() {
+    tbIndex = (tbIndex + 1) % TB_QUESTIONS.length;
+    document.getElementById('tb-question').textContent = TB_QUESTIONS[tbIndex].q;
+    document.getElementById('tb-answer').classList.remove('show');
+  }
+  function tbReveal() {
+    if (tbIndex < 0) return;
+    const ans = document.getElementById('tb-answer');
+    ans.textContent = '💡 ' + TB_QUESTIONS[tbIndex].a;
+    ans.classList.add('show');
+  }
+  function tbScore(team, pts) {
+    const el = document.getElementById('tb-s' + team);
+    el.textContent = +el.textContent + pts;
+    el.style.transform = 'scale(1.3)';
+    setTimeout(() => el.style.transform = 'scale(1)', 200);
+  }
+  function tbReset() {
+    ['tb-s1','tb-s2','tb-s3'].forEach(id => document.getElementById(id).textContent = '0');
+    tbIndex = -1;
+    document.getElementById('tb-question').textContent = 'Click "Next Question" to begin.';
+    document.getElementById('tb-answer').classList.remove('show');
+  }
+
+  // ═══ PULSE CHECK SHOWDOWN ═══
+  const PCS_PROMPTS = [
+    { hr: '48 bpm', type: 'BRADY', cls: 'brady' },
+    { hr: '120 bpm', type: 'TACHY', cls: 'tachy' },
+    { hr: '78 bpm', type: 'NORMAL', cls: 'normal' },
+    { hr: '155 bpm', type: 'TACHY', cls: 'tachy' },
+    { hr: '42 bpm', type: 'BRADY', cls: 'brady' },
+    { hr: '88 bpm', type: 'NORMAL', cls: 'normal' },
+    { hr: '110 bpm', type: 'TACHY', cls: 'tachy' },
+    { hr: '55 bpm', type: 'BRADY', cls: 'brady' },
+    { hr: '72 bpm', type: 'NORMAL', cls: 'normal' },
+    { hr: '135 bpm', type: 'TACHY', cls: 'tachy' },
+    { hr: '35 bpm', type: 'BRADY', cls: 'brady' },
+    { hr: '95 bpm', type: 'NORMAL', cls: 'normal' },
+    { hr: '105 bpm', type: 'TACHY', cls: 'tachy' },
+    { hr: '58 bpm', type: 'BRADY', cls: 'brady' },
+    { hr: '65 bpm', type: 'NORMAL', cls: 'normal' },
+  ];
+  let pcsIdx = -1, pcsCount = 0;
+  function pcsNext() {
+    // shuffle pick so prompts feel random; exclude last index to avoid immediate repeat
+    let next;
+    do { next = Math.floor(Math.random() * PCS_PROMPTS.length); } while (next === pcsIdx && PCS_PROMPTS.length > 1);
+    pcsIdx = next;
+    const p = PCS_PROMPTS[pcsIdx];
+    document.getElementById('pcs-prompt').innerHTML = `
+      <div class="pcs-hr-lbl">Heart Rate</div>
+      <div class="pcs-hr-big">${p.hr.replace(' bpm','')}</div>
+      <div class="pcs-hr-lbl" style="margin-top: 12px;">bpm</div>
+    `;
+    // reset reveal box
+    const rb = document.getElementById('pcs-reveal');
+    rb.classList.remove('revealed', 'brady', 'tachy', 'normal');
+    document.getElementById('pcs-reveal-text').textContent = 'Hidden — press Reveal to show';
+    pcsCount++;
+    document.getElementById('pcs-counter-num').textContent = pcsCount;
+  }
+  function pcsReveal() {
+    if (pcsIdx < 0) return;
+    const p = PCS_PROMPTS[pcsIdx];
+    const rb = document.getElementById('pcs-reveal');
+    rb.classList.add('revealed', p.cls);
+    const action = p.type === 'BRADY' ? 'SIT' : p.type === 'TACHY' ? 'STAND' : 'HANDS UP';
+    document.getElementById('pcs-reveal-text').innerHTML = `${p.type} <span style="font-size:18px; opacity:0.7; font-family:'IBM Plex Sans',sans-serif; font-weight:500;">→ ${action}</span>`;
+  }
+  function pcsReset() {
+    pcsIdx = -1;
+    pcsCount = 0;
+    document.getElementById('pcs-counter-num').textContent = '0';
+    document.getElementById('pcs-prompt').innerHTML = `<div style="font-size: 28px; color: var(--gray); font-family: 'IBM Plex Sans', sans-serif; font-weight: 500;">Click NEXT to begin</div>`;
+    const rb = document.getElementById('pcs-reveal');
+    rb.classList.remove('revealed', 'brady', 'tachy', 'normal');
+    document.getElementById('pcs-reveal-text').textContent = '—';
+  }
+
+  // ═══ VOCABULARY RELAY ═══
+  const RELAY_PAIRS = [
+    ['myocardium', 'Muscular middle layer of the heart wall'],
+    ['systole', 'The contraction phase — top BP number'],
+    ['diastole', 'The relaxation phase — bottom BP number'],
+    ['bradycardia', 'Heart rate less than 60 bpm'],
+    ['tachycardia', 'Heart rate greater than 100 bpm'],
+    ['aorta', 'Largest artery in the body'],
+    ['infarction', 'Tissue death from prolonged ischemia'],
+    ['perfusion', 'Flow of oxygenated blood through tissues'],
+  ];
+  let relaySelected = null, relayMatched = 0;
+  function relayRender() {
+    relayMatched = 0;
+    relaySelected = null;
+    const terms = RELAY_PAIRS.map((p, i) => ({ k: 't' + i, v: p[0] }));
+    const defs = RELAY_PAIRS.map((p, i) => ({ k: 'd' + i, v: p[1] }));
+    defs.sort(() => Math.random() - 0.5);
+    terms.sort(() => Math.random() - 0.5);
+    document.getElementById('relay-terms').innerHTML = terms.map(t => `<div class="relay-item" data-type="t" data-idx="${t.k.slice(1)}">${t.v}</div>`).join('');
+    document.getElementById('relay-defs').innerHTML = defs.map(d => `<div class="relay-item" data-type="d" data-idx="${d.k.slice(1)}">${d.v}</div>`).join('');
+    document.getElementById('relay-status').textContent = '0 / 8 matched';
+    attachRelayHandlers();
+  }
+  function attachRelayHandlers() {
+    document.querySelectorAll('.relay-item').forEach(el => {
+      el.addEventListener('click', () => {
+        if (el.classList.contains('matched')) return;
+        if (!relaySelected) {
+          relaySelected = el;
+          el.style.background = 'var(--teal-lite)';
+          el.style.borderColor = 'var(--teal)';
+        } else {
+          if (relaySelected.dataset.type !== el.dataset.type && relaySelected.dataset.idx === el.dataset.idx) {
+            relaySelected.classList.add('matched');
+            el.classList.add('matched');
+            relayMatched++;
+            document.getElementById('relay-status').textContent = `${relayMatched} / 8 matched`;
+            if (relayMatched === 8) {
+              document.getElementById('relay-status').innerHTML = '🏆 <span style="color:var(--green)">COMPLETE!</span>';
+            }
+          } else {
+            relaySelected.style.background = '';
+            relaySelected.style.borderColor = '';
+            el.style.background = '#fee2e2';
+            setTimeout(() => { el.style.background = ''; }, 400);
+          }
+          relaySelected = null;
+        }
+      });
+    });
+  }
+  function relayReset() { relayRender(); }
+  relayRender();
+
+  // ═══ CODE SORT (Fast vs. Slow) ═══
+  const CCS_CARDS = [
+    { term: 'HR 48', bin: 'brady' },
+    { term: 'HR 118', bin: 'tachy' },
+    { term: 'HR 55', bin: 'brady' },
+    { term: 'HR 105', bin: 'tachy' },
+    { term: 'HR 42', bin: 'brady' },
+    { term: 'HR 130', bin: 'tachy' },
+    { term: 'HR 58', bin: 'brady' },
+    { term: 'HR 155', bin: 'tachy' },
+    { term: 'Vagal response ↑', bin: 'brady' },
+    { term: 'Fever response', bin: 'tachy' },
+    { term: 'Well-trained athlete', bin: 'brady' },
+    { term: 'Caffeine overdose', bin: 'tachy' },
+    { term: 'Beta-blocker ↑', bin: 'brady' },
+    { term: 'Anxiety + stress', bin: 'tachy' },
+  ];
+  let ccsScore = 0, ccsCorrect = 0, ccsTotal = 0, ccsInt = null, ccsTime = 60, ccsActive = false;
+
+  function ccsRenderPool() {
+    const poolEl = document.getElementById('ccs-pool');
+    poolEl.innerHTML = '';
+    const shuffled = [...CCS_CARDS].sort(() => Math.random() - 0.5);
+    shuffled.forEach((card, i) => {
+      const cardEl = document.createElement('div');
+      cardEl.className = 'ccs-card';
+      cardEl.dataset.term = card.term;
+      cardEl.dataset.correctBin = card.bin;
+      cardEl.dataset.cardId = 'card-' + i;
+      cardEl.innerHTML = `
+        <div class="ccs-card-term">${card.term}</div>
+        <div class="ccs-card-btns">
+          <button class="ccs-card-btn brady" onclick="ccsSort(this, 'brady')">← BRADY</button>
+          <button class="ccs-card-btn tachy" onclick="ccsSort(this, 'tachy')">TACHY →</button>
+        </div>
+      `;
+      poolEl.appendChild(cardEl);
+    });
+  }
+
+  function ccsSort(btnEl, chosenBin) {
+    if (!ccsActive) return;
+    const cardEl = btnEl.closest('.ccs-card');
+    if (cardEl.dataset.sorted === 'true') return;
+    cardEl.dataset.sorted = 'true';
+    const correctBin = cardEl.dataset.correctBin;
+    const term = cardEl.dataset.term;
+    const isCorrect = (chosenBin === correctBin);
+    ccsTotal++;
+
+    // Visual feedback on the card
+    if (isCorrect) {
+      cardEl.classList.add('flying-correct');
+      ccsScore++;
+      ccsCorrect++;
+    } else {
+      cardEl.classList.add('flying-wrong');
+      ccsScore = Math.max(0, ccsScore - 1);
+    }
+    // Disable both buttons
+    cardEl.querySelectorAll('.ccs-card-btn').forEach(b => b.disabled = true);
+
+    // Drop a representation into the chosen bin
+    const binEl = document.getElementById('ccs-' + chosenBin + '-bin');
+    const dropped = document.createElement('div');
+    dropped.className = 'ccs-dropped ' + (isCorrect ? 'correct' : 'wrong');
+    dropped.textContent = term;
+    binEl.appendChild(dropped);
+
+    // Update bin count
+    const countEl = document.getElementById('ccs-' + chosenBin + '-count');
+    countEl.textContent = +countEl.textContent + 1;
+
+    // Update live score
+    document.getElementById('ccs-score').textContent = `Score: ${ccsScore}  ·  ${ccsCorrect}/${ccsTotal} correct`;
+
+    // After animation, remove the card from pool
+    setTimeout(() => { cardEl.style.display = 'none'; }, 600);
+
+    // Check if all done
+    if (ccsTotal >= CCS_CARDS.length) {
+      ccsFinish();
+    }
+  }
+
+  function ccsStart() {
+    ccsReset();
+    ccsActive = true;
+    ccsTime = 60;
+    document.getElementById('ccs-timer').textContent = `⏱ ${ccsTime}s`;
+    if (ccsInt) clearInterval(ccsInt);
+    ccsInt = setInterval(() => {
+      ccsTime--;
+      document.getElementById('ccs-timer').textContent = `⏱ ${ccsTime}s`;
+      if (ccsTime <= 0) {
+        clearInterval(ccsInt);
+        ccsInt = null;
+        ccsFinish();
+      }
+    }, 1000);
+  }
+
+  function ccsFinish() {
+    ccsActive = false;
+    if (ccsInt) { clearInterval(ccsInt); ccsInt = null; }
+    const timerEl = document.getElementById('ccs-timer');
+    timerEl.classList.add('done');
+    timerEl.textContent = `⏱ Time's up!`;
+    const finalEl = document.getElementById('ccs-final');
+    finalEl.classList.add('show');
+    document.getElementById('ccs-final-score').textContent = `${ccsCorrect} / ${CCS_CARDS.length}`;
+    const pct = (ccsCorrect / CCS_CARDS.length) * 100;
+    let fb = '';
+    if (ccsTotal < CCS_CARDS.length) {
+      fb = `Sorted ${ccsTotal} of ${CCS_CARDS.length} cards before time ran out. Net score: ${ccsScore}.`;
+    } else if (pct >= 90) {
+      fb = `🎯 Code-ready. You know fast from slow cold. Net score: ${ccsScore}.`;
+    } else if (pct >= 70) {
+      fb = `📈 Solid. A few more reps and this is automatic. Net score: ${ccsScore}.`;
+    } else {
+      fb = `📖 Review the brady vs. tachy definitions and run it again. Net score: ${ccsScore}.`;
+    }
+    document.getElementById('ccs-final-feedback').textContent = fb;
+  }
+
+  function ccsReset() {
+    ccsActive = false;
+    if (ccsInt) { clearInterval(ccsInt); ccsInt = null; }
+    ccsScore = 0;
+    ccsCorrect = 0;
+    ccsTotal = 0;
+    ccsTime = 60;
+    document.getElementById('ccs-timer').textContent = '⏱ 60s';
+    document.getElementById('ccs-timer').classList.remove('done');
+    document.getElementById('ccs-score').textContent = 'Score: 0';
+    document.getElementById('ccs-brady-bin').innerHTML = '';
+    document.getElementById('ccs-tachy-bin').innerHTML = '';
+    document.getElementById('ccs-brady-count').textContent = '0';
+    document.getElementById('ccs-tachy-count').textContent = '0';
+    document.getElementById('ccs-final').classList.remove('show');
+    ccsRenderPool();
+  }
+
+  ccsRenderPool();
+
+  // ═══ EKG WALK ═══
+  let ekgInt = null, ekgPos = 0;
+  const ekgNodes = [1, 2, 3, 4];
+  function ekgStart(bpm = 60) {
+    ekgStop();
+    const interval = 60000 / bpm / 4;
+    document.getElementById('ekg-wave').textContent = `♥ ${bpm} bpm  ·  ${bpm < 60 ? 'BRADY' : bpm > 100 ? 'TACHY' : 'SINUS'}`;
+    ekgInt = setInterval(() => {
+      document.querySelectorAll('.ekg-node').forEach(n => n.classList.remove('lit'));
+      document.getElementById('ekg-' + ekgNodes[ekgPos]).classList.add('lit');
+      ekgPos = (ekgPos + 1) % 4;
+    }, interval);
+  }
+  function ekgStop() {
+    if (ekgInt) clearInterval(ekgInt);
+    ekgInt = null;
+    document.querySelectorAll('.ekg-node').forEach(n => n.classList.remove('lit'));
+    document.getElementById('ekg-wave').textContent = '— · — · — · — · Stopped';
+  }
+</script>
+
+</body>
+</html>
